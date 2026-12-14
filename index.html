@@ -363,6 +363,7 @@
         <div class="page-title"><button class="back-btn" data-back>←</button><div><span class="eyebrow">АКАДЕМИЯ · СПИКЕРЫ</span><h1>Встречи со спикерами</h1></div></div>
         <div class="academy-section-note"><span>🎤</span><div><strong>Библиотека экспертных встреч</strong><p>Здесь будут появляться записи прошедших встреч NK.</p></div></div>
         <div class="speaker-library">
+          <button class="speaker-card avito-card speaker-card-button" data-go="speaker-tax-2027"><div class="speaker-card-topline"><div class="speaker-badge">ЗАПИСЬ ДОСТУПНА</div><div class="speaker-watched-badge" id="tax2027WatchedBadge" hidden>✓ ПРОСМОТРЕНО</div></div><span class="speaker-icon">📊</span><small>ФИНАНСЫ · НАЛОГИ</small><h2>Налоговые реалии бизнеса 2027</h2><p>Изменения в налоговой системе, адаптация бизнеса к новым условиям и сохранение маржинальности.</p><div class="speaker-meta"><span>🎙 Илья Прусенко</span><span>Открыть встречу →</span></div></button>
           <button class="speaker-card avito-card speaker-card-button" data-go="speaker-avito"><div class="speaker-card-topline"><div class="speaker-badge">ЗАПИСЬ ДОСТУПНА</div><div class="speaker-watched-badge" id="avitoWatchedBadge" hidden>✓ ПРОСМОТРЕНО</div></div><span class="speaker-icon">📣</span><small>ПРОДАЖИ · AVITO</small><h2>AVITO: как превратить площадку в стабильный канал продаж</h2><p>Практическая встреча с Миленой Мельницкой: системная работа с площадкой, объявлениями и входящими обращениями.</p><div class="speaker-meta"><span>🎙 Милена Мельницкая</span><span>Открыть встречу →</span></div></button>
         </div>
       </section>
@@ -386,6 +387,23 @@
             <button type="button" class="speaker-recording-watch" id="avitoRecordingOpen">Смотреть запись</button>
             <div class="speaker-access-code"><div><span>КОД ДОСТУПА</span><strong id="avitoAccessCode">dkxx^c0!</strong></div><button type="button" id="avitoCopyCode">Скопировать код</button></div>
             <button type="button" class="speaker-recording-watched" id="avitoWatchedToggle">Отметить как просмотрено</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen" id="speaker-tax-2027">
+        <div class="page-title"><button class="back-btn" data-back>←</button><div><span class="eyebrow">АКАДЕМИЯ · СПИКЕРЫ</span><h1>Финансы · Налоги</h1></div></div>
+        <article class="speaker-detail">
+          <span class="speaker-detail-badge">ВСТРЕЧА СО СПИКЕРОМ</span>
+          <h2>Налоговые реалии бизнеса 2027</h2>
+          <p class="speaker-detail-lead">Куда уходит маржинальность и как выжить</p>
+          <div class="speaker-detail-grid"><div><span>Спикер</span><strong>Илья Прусенко</strong></div><div><span>Дата</span><strong>10 декабря 2026</strong></div></div>
+          <div class="speaker-detail-section"><span>О ЧЁМ ВСТРЕЧА</span><p>Изменения в налоговой системе, как предпринимателям адаптироваться к новым условиям и сохранить маржинальность бизнеса.</p><p>Илья Прусенко — основатель NK Club и компании Help Resource.</p></div>
+          <div class="speaker-recording-box">
+            <span class="speaker-recording-icon">🎥</span><strong>Запись встречи доступна</strong>
+            <div class="module-video-wrap" style="width:100%"><iframe title="Налоговые реалии бизнеса 2027" loading="lazy" src="https://drive.google.com/file/d/1SBZjgN6trJO6sk7s-D2Gyyn2jN5HJjVN/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <button type="button" class="speaker-recording-watch" id="tax2027RecordingOpen">Открыть видео отдельно</button>
+            <button type="button" class="speaker-recording-watched" id="tax2027WatchedToggle">Отметить как просмотрено</button>
           </div>
         </article>
       </section>
@@ -1841,6 +1859,19 @@
     });
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',numberLegalSubpoints); else numberLegalSubpoints();
+})();
+</script>
+<script>
+(function(){
+  const key='nk_tax_2027_recording_watched';
+  const btn=document.getElementById('tax2027WatchedToggle');
+  const badge=document.getElementById('tax2027WatchedBadge');
+  let watched=false;
+  try { watched=localStorage.getItem(key)==='1'; } catch(e) {}
+  function sync(){btn.classList.toggle('is-watched',watched);btn.textContent=watched?'✓ Просмотрено':'Отметить как просмотрено';badge.hidden=!watched;}
+  sync();
+  btn.addEventListener('click',function(){watched=!watched;try{if(watched)localStorage.setItem(key,'1');else localStorage.removeItem(key);}catch(e){}sync();});
+  document.getElementById('tax2027RecordingOpen').addEventListener('click',function(){const url='https://drive.google.com/file/d/1SBZjgN6trJO6sk7s-D2Gyyn2jN5HJjVN/view';if(window.Telegram?.WebApp?.openLink)window.Telegram.WebApp.openLink(url);else window.open(url,'_blank','noopener');});
 })();
 </script>
 </body>
