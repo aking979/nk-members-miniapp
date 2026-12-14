@@ -401,7 +401,12 @@
           <div class="speaker-detail-section"><span>О ЧЁМ ВСТРЕЧА</span><p>Изменения в налоговой системе, как предпринимателям адаптироваться к новым условиям и сохранить маржинальность бизнеса.</p><p>Илья Прусенко — основатель NK Club и компании Help Resource.</p></div>
           <div class="speaker-recording-box">
             <span class="speaker-recording-icon">🎥</span><strong>Запись встречи доступна</strong>
-            <div class="module-video-wrap" style="width:100%"><iframe title="Налоговые реалии бизнеса 2027" loading="lazy" src="https://drive.google.com/file/d/1SBZjgN6trJO6sk7s-D2Gyyn2jN5HJjVN/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+            <div id="tax2027Player" style="width:100%;overflow:hidden;border-radius:16px">
+              <button id="tax2027Play" type="button" aria-label="Воспроизвести запись встречи" style="display:block;position:relative;width:100%;padding:0;border:0;background:#111;cursor:pointer;border-radius:16px;overflow:hidden">
+                <img src="assets/nk-tax-2027-cover.png" alt="Налоговые реалии бизнеса — Илья Прусенко" style="display:block;width:100%;height:auto;object-fit:contain">
+                <span aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.8);color:white;border:2px solid white;font-size:25px">▶</span>
+              </button>
+            </div>
             <button type="button" class="speaker-recording-watch" id="tax2027RecordingOpen">Открыть видео отдельно</button>
             <button type="button" class="speaker-recording-watched" id="tax2027WatchedToggle">Отметить как просмотрено</button>
           </div>
@@ -1863,6 +1868,14 @@
 </script>
 <script>
 (function(){
+  document.getElementById('tax2027Play').addEventListener('click',function(){
+    const frame=document.createElement('iframe');
+    frame.title='Налоговые реалии бизнеса 2027';
+    frame.src='https://drive.google.com/file/d/1SBZjgN6trJO6sk7s-D2Gyyn2jN5HJjVN/preview';
+    frame.allow='autoplay; fullscreen';frame.allowFullscreen=true;
+    frame.style.cssText='display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;';
+    document.getElementById('tax2027Player').replaceChildren(frame);
+  });
   const key='nk_tax_2027_recording_watched';
   const btn=document.getElementById('tax2027WatchedToggle');
   const badge=document.getElementById('tax2027WatchedBadge');
